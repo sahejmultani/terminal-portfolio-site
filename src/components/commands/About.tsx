@@ -27,8 +27,9 @@ const About = ({ gui = false }) => (
     </p>
     <p>
       Outside of technology, you'll usually find me playing basketball,
-      volleyball, or chess, listening to music, or practicing Bhangra. I enjoy
-      activities that combine creativity, strategy, and teamwork.
+      volleyball, or chess, listening to music, or practicing Bhangra. I also
+      love coffee enough that I gave it its own{" "}
+      <HighlightSpan>coffee</HighlightSpan> command in the terminal.
     </p>
     <p>
       I'm a <HighlightAlt>Canadian citizen</HighlightAlt> open to opportunities

@@ -37,11 +37,11 @@ const Experience: React.FC = () => {
 export const eduBg = [
   {
 title: "Cogeco Connexion: Burlington, ON",
-position: "Operations Coordinator | Jan 2025 ~ Present",
+position: "Coordinator, Residential Bulk Clients (Data & Analytics) | Jan 2026 ~ Present",
 info: [
-"Managed operational workflows using Salesforce and Excel while collaborating with cross-functional teams to support billing accuracy, inventory management, vendor coordination, and process improvement.",
-"Analyzed operational and service data to identify inefficiencies, improve business processes, maintain data integrity, and support data-driven decision making.",
-"Consistently exceeding sales quota by over 50% through strategic prospecting, building strong client relationships and identified customer need to provide tailored solutions leading to revenue growth."
+"Built SQL workflows in Google BigQuery to join and transform millions of customer, billing, and operational records across more than 100 residential properties.",
+"Reconciled customer and contract records across BigQuery, Salesforce CRM, and Excel to identify and investigate mismatches.",
+"Compared billing and service data with contract terms to flag billing discrepancies, contract exceptions, and gaps in operational processes."
 ],
 },
 {
