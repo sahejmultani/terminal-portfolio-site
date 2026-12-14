@@ -57,21 +57,13 @@ info: [
 ],
 },
 {
-title: "Western Engineering Trillium Hyperloop: University of Western Ontario",
+title: "Western Engineering Trillium Hyperloop (Student Club): Western University",
 position: "Software Developer - Software Systems | Sept 2021 ~ Oct 2024",
 info: [
 "Aiding in the development and firmware on processor boards that control pressure flow and gathered data using IAR embedded workbench in C, and developed software that integrates with testing machines on Arduino Uno on order to generate PWM modulations",
 "Engineered embedded C firmware and Arduino-based testing integrations to improve pressure control accuracy, achieving PWM modulation with less than 2% error.",
 "Collaborated with multidisciplinary engineering teams to troubleshoot hardware and software integration challenges using serial debugging and oscilloscope measurements.",
 "Supported testing, validation, and data collection processes for subsystem performance and reliability improvements."
-],
-},
-{
-title: "Western Cultural Dance Company: University of Western Ontario",
-position: "Director of Logistics | Sept 2022 ~ April 2024",
-info: [
-"Developing strategies to improve member engagement, managing external and internal affairs, overseeing team merchandise budgets, and planning and executing large-scale events.",
-"Coordinated logistics across multiple stakeholders to ensure successful execution of cultural performances, competitions, and community events."
 ],
 },
 ];
