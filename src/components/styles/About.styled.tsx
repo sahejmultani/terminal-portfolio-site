@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const AboutWrapper = styled.div`
+  max-width: 72ch;
   margin-top: 0.25rem;
   margin-bottom: 0.75rem;
   p {

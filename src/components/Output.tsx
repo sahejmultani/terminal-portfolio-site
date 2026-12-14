@@ -9,6 +9,7 @@ import Help from "./commands/Help";
 import Welcome from "./commands/Welcome";
 import History from "./commands/History";
 import Projects from "./commands/Projects";
+import Skills from "./commands/Skills";
 import Socials from "./commands/Socials";
 import Themes from "./commands/Themes";
 import Resume from "./commands/Resume";
@@ -45,6 +46,7 @@ const Output: React.FC<Props> = ({ index, cmd }) => {
           history: <History />,
           projects: <Projects />,
           pwd: <GeneralOutput>/home/satnaing</GeneralOutput>,
+          skills: <Skills />,
           socials: <Socials />,
           themes: <Themes />,
           welcome: <Welcome />,

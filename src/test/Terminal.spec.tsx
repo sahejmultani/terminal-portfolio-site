@@ -117,6 +117,25 @@ describe("Terminal Component", () => {
       expect(screen.getByTestId("welcome")).toBeInTheDocument();
     });
 
+    it("lists skills in help and groups the technical stack", async () => {
+      await user.type(terminalInput, "help{enter}");
+      expect(screen.getByTestId("help")).toHaveTextContent("skills");
+      await user.type(terminalInput, "skills{enter}");
+      expect(screen.getByTestId("skills")).toHaveTextContent("SwiftUI");
+    });
+
+    it("opens and closes project directory entries", async () => {
+      await user.type(terminalInput, "projects{enter}");
+      const directory = screen.getByTestId("projects");
+      expect(directory.querySelectorAll("summary")).toHaveLength(projects.length);
+      expect(directory.querySelector("details[open]")).toBeNull();
+      const first = directory.querySelector("summary")!;
+      await user.click(first);
+      expect(screen.getByText(projects[0].desc)).toBeVisible();
+      await user.click(first);
+      expect(directory.querySelector("details[open]")).toBeNull();
+    });
+
     const otherCmds = [
       "about",
       "education",

@@ -32,6 +32,7 @@ export const commands: Command = [
   { cmd: "help", desc: "check available commands", tab: 9 },
   { cmd: "history", desc: "view command history", tab: 6 },
   { cmd: "projects", desc: "view projects that I've coded", tab: 5 },
+  { cmd: "skills", desc: "explore my technical skills", tab: 7 },
   { cmd: "socials", desc: "check out my social accounts", tab: 6 },
   { cmd: "themes", desc: "check available themes", tab: 7 },
   { cmd: "welcome", desc: "display welcome banner", tab: 6 },
@@ -88,7 +89,8 @@ const Terminal = () => {
   };
 
   // focus on input when terminal is clicked
-  const handleDivClick = () => {
+  const handleDivClick = (event: MouseEvent) => {
+    if (event.target instanceof Element && event.target.closest("summary, a")) return;
     inputRef.current && inputRef.current.focus();
   };
   useEffect(() => {
@@ -105,7 +107,7 @@ const Terminal = () => {
     const ctrlL = e.ctrlKey && e.key.toLowerCase() === "l";
 
     // if Tab or Ctrl + I
-    if (e.key === "Tab" || ctrlI) {
+    if ((e.key === "Tab" && inputVal && !e.shiftKey) || ctrlI) {
       e.preventDefault();
       if (!inputVal) return;
 
@@ -217,7 +219,7 @@ const Terminal = () => {
           clearHistory,
         };
         return (
-          <div key={_.uniqueId(`${cmdH}_`)}>
+          <div key={cmdHistory.length - index}>
             <div>
               <TermInfo />
               <MobileBr />

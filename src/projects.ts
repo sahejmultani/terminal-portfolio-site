@@ -1,5 +1,6 @@
 export const projects = [
   {
+    category: "iOS / Backend",
     title: "Anthara Rewards – iOS App & Backend",
     desc: "Anthara helps local businesses reach people nearby with promotions. Members use the iOS app to find offers, save favorites, and show their digital membership card.",
     stack: "Swift, SwiftUI, Node.js, TypeScript, Fastify, Supabase Auth, PostgreSQL",
@@ -10,6 +11,7 @@ export const projects = [
     ],
   },
   {
+    category: "Embedded Systems",
     title: "Vehicle ECU Diagnostics – CAN Bus Simulator",
     desc: "A C++ prototype for studying how vehicle electronic control units (ECUs) exchange messages without physical hardware.",
     stack: "C++17, Controller Area Network (CAN), g++, Bash",
@@ -20,6 +22,7 @@ export const projects = [
     ],
   },
   {
+    category: "E-Commerce",
     title: "Khushi Art – Art Marketplace",
     desc: "A storefront where collectors can explore original art, compare print options, and request commissions. The artist manages the catalog through a private dashboard.",
     stack: "Next.js, React, TypeScript, Supabase, PostgreSQL, Tailwind CSS, Zod, Playwright",
@@ -30,6 +33,7 @@ export const projects = [
     ],
   },
   {
+    category: "Fleet Analytics",
     title: "RouteIQ – Geotab Hackathon",
     desc: "A fleet analytics dashboard that helps managers compare routes by driving risk and pinpoint locations where incidents recur.",
     stack: "Python, FastAPI, asyncio, Next.js, React, Geotab API",
@@ -41,6 +45,7 @@ export const projects = [
     demo: "https://www.youtube.com/watch?v=dE6vCrii8gE&feature=youtu.be",
   },
   {
+    category: "Robotics / Vision",
     title: "AeroGrow – Autonomous Agricultural Drone",
     desc: "An engineering capstone that combined autonomous flight with computer vision to flag potentially unhealthy soybean plants for closer inspection.",
     stack: "Python, OpenCV, INAV, SpeedyBee, BN880 GPS",
@@ -51,6 +56,7 @@ export const projects = [
     ],
   },
   {
+    category: "Full Stack",
     title: "NBA Stat Tracker",
     desc: "A web app for searching player statistics, comparing team records, and maintaining historical game results.",
     stack: "React, Node.js, Express, MySQL",
@@ -61,6 +67,7 @@ export const projects = [
     ],
   },
   {
+    category: "Networking",
     title: "Katch-Up – Multi-User Terminal Chat",
     desc: "A Linux command-line chat app that lets multiple users exchange messages in real time through a shared server.",
     stack: "C++, Linux, TCP sockets, multithreading",
@@ -70,6 +77,7 @@ export const projects = [
     ],
   },
   {
+    category: "Full Stack",
     title: "Superhero Profile Manager",
     desc: "A web app where users can create, edit, and share superhero profiles.",
     stack: "MongoDB, Express, React, Node.js, JWT, bcrypt",
@@ -79,6 +87,7 @@ export const projects = [
     ],
   },
   {
+    category: "Web Development",
     title: "Interactive Weather Map",
     desc: "A weather prototype that pairs a world map with city-based weather lookups.",
     stack: "Python, Flask, JavaScript, Leaflet, OpenWeatherMap API",
