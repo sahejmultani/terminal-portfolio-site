@@ -322,3 +322,15 @@
     padding: 10px 12px;
   }
 }
+
+@media (min-width: 901px) {
+  .portfolio .cards:has(> article:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .portfolio .cards:has(> article:nth-child(5):last-child) article {
+    grid-column: span 2;
+  }
+  .portfolio .cards:has(> article:nth-child(5):last-child) article:nth-child(n+4) {
+    grid-column: span 3;
+  }
+}

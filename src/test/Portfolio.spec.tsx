@@ -8,7 +8,13 @@ it("switches views, remembers the preference and preserves terminal history", as
   const app = render(<App />);
   const input = await screen.findByTitle("terminal-input");
   await user.type(input, "whoami{enter}gui{enter}");
-  expect(screen.getAllByRole("article")).toHaveLength(3);
+  expect(screen.getAllByRole("article").map(card => card.querySelector("h3")?.textContent)).toEqual([
+    "Anthara Rewards",
+    "Vehicle ECU Diagnostics",
+    "AeroGrow",
+    "RouteIQ",
+    "Freelance Art Storefront",
+  ]);
   await user.click(screen.getByRole("button", { name: /All .* projects/ }));
   expect(screen.getAllByRole("article")).toHaveLength(projects.length);
   await user.click(screen.getByRole("button", { name: /Terminal/ }));

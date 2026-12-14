@@ -40,6 +40,11 @@ function Heading({ name }: { name: string }) {
   );
 }
 
+const featured = projects
+  .filter(project => project.featuredOrder !== undefined)
+  .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
+const allProjects = [...featured, ...projects.filter(project => !project.featuredOrder)];
+
 function Work() {
   const [all, setAll] = useState(false);
   return (
@@ -51,7 +56,7 @@ function Work() {
         </button>
       </div>
       <div className="cards">
-        {projects.slice(0, all ? projects.length : 3).map((project) => (
+        {(all ? allProjects : featured).map((project) => (
           <article key={project.id}>
             <small>{project.category}</small>
             <h3>{project.title.split(" – ")[0]}</h3>

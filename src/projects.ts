@@ -1,6 +1,7 @@
 export const projects = [
   {
     category: "iOS / Backend",
+    featuredOrder: 1,
     title: "Anthara Rewards – iOS App & Backend",
     desc: "Anthara helps local businesses reach people nearby with promotions. Members use the iOS app to find offers, save favorites, and show their digital membership card.",
     stack: "Swift, SwiftUI, Node.js, TypeScript, Fastify, Supabase Auth, PostgreSQL",
@@ -12,6 +13,7 @@ export const projects = [
   },
   {
     category: "Embedded Systems",
+    featuredOrder: 2,
     title: "Vehicle ECU Diagnostics – CAN Bus Simulator",
     desc: "A C++ prototype for studying how vehicle electronic control units (ECUs) exchange messages without physical hardware.",
     stack: "C++17, Controller Area Network (CAN), g++, Bash",
@@ -23,6 +25,7 @@ export const projects = [
   },
   {
     category: "E-Commerce",
+    featuredOrder: 5,
     title: "Freelance Art Storefront",
     desc: "An artist hired me to build an e-commerce website where collectors can browse original artwork, compare print options, and request commissions. I also built a private dashboard so the artist can manage the catalog independently.",
     stack: "Next.js, React, TypeScript, Supabase, PostgreSQL, Tailwind CSS, Zod, Playwright",
@@ -34,6 +37,7 @@ export const projects = [
   },
   {
     category: "Fleet Analytics",
+    featuredOrder: 4,
     title: "RouteIQ – Geotab Hackathon",
     desc: "A fleet analytics dashboard that helps managers compare routes by driving risk and pinpoint locations where incidents recur.",
     stack: "Python, FastAPI, asyncio, Next.js, React, Geotab API",
@@ -46,6 +50,7 @@ export const projects = [
   },
   {
     category: "Robotics / Vision",
+    featuredOrder: 3,
     title: "AeroGrow – Autonomous Agricultural Drone",
     desc: "An engineering capstone that combined autonomous flight with computer vision to flag potentially unhealthy soybean plants for closer inspection.",
     stack: "Python, OpenCV, INAV, SpeedyBee, BN880 GPS",
@@ -94,6 +99,17 @@ export const projects = [
     features: [
       "Used Leaflet and OpenStreetMap tiles to build a map that prompts visitors for a city when they click.",
       "Wrote an asynchronous JavaScript request to display the city’s temperature and conditions, with separate handling for missing data and network errors.",
+    ],
+  },
+  {
+    category: "Frontend Development",
+    title: "Interactive Portfolio",
+    desc: "Visitors can explore my work by typing commands in a terminal or browsing a responsive graphical interface. Both views share the same project, skills, and experience data.",
+    stack: "React, TypeScript, styled-components, Vite, Vitest, React Testing Library",
+    features: [
+      "Built command autocomplete and keyboard history navigation so visitors can discover commands and revisit previous results.",
+      "Preserved terminal history when switching views and saved theme and layout preferences in local storage for return visits.",
+      "Wrote automated tests for command handling, project navigation, and switching between interfaces.",
     ],
   },
 ].map((project, index) => ({ ...project, id: index + 1 }));
