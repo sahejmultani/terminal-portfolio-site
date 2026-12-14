@@ -23,8 +23,8 @@ export const projects = [
   },
   {
     category: "E-Commerce",
-    title: "Khushi Art – Art Marketplace",
-    desc: "A storefront where collectors can explore original art, compare print options, and request commissions. The artist manages the catalog through a private dashboard.",
+    title: "Freelance Art Storefront",
+    desc: "An artist hired me to build an e-commerce website where collectors can browse original artwork, compare print options, and request commissions. I also built a private dashboard so the artist can manage the catalog independently.",
     stack: "Next.js, React, TypeScript, Supabase, PostgreSQL, Tailwind CSS, Zod, Playwright",
     features: [
       "Restricted catalog editing to authorized administrators using PostgreSQL row-level security. The artist can preview changes before publishing.",

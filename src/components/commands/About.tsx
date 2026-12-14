@@ -1,26 +1,43 @@
-import { AboutWrapper, HighlightSpan } from "../styles/About.styled";
+import { AboutWrapper, HighlightAlt, HighlightSpan } from "../styles/About.styled";
 
 const About = () => (
   <AboutWrapper data-testid="about">
     <p>
-      I’m <HighlightSpan>Sahej Multani</HighlightSpan>, a software engineer and
-      2025 Computer Engineering graduate from Western University.
+      Hi, my name is <HighlightSpan>Sahej Multani</HighlightSpan>!
     </p>
     <p>
-      I like building both sides of a product. For Anthara Rewards, I built
-      the iPhone app people use to discover local offers and the API that
-      keeps their favorites in sync. I also enjoy working close to hardware,
-      from simulating vehicle networks in C++ to programming a drone to survey
-      soybean fields.
+      I'm a software engineer and a <HighlightAlt>Computer Engineering</HighlightAlt>{" "}
+      graduate from Western University (Class of 2025) who enjoys building
+      products from the ground up. My interests span full-stack development,
+      backend systems, embedded software, data engineering, and AI-powered
+      applications.
     </p>
     <p>
-      Outside of work, I play chess, volleyball, and basketball, listen to
-      music, and practice Bhangra.
+      I'm naturally curious and learn best by building. From developing a native
+      iOS rewards platform that connects local businesses with their communities
+      to programming autonomous drones and simulating vehicle communication
+      systems in C++, I enjoy exploring the intersection of software and
+      hardware. I also leverage AI development tools to accelerate prototyping
+      and improve my development workflow.
     </p>
     <p>
-      I’m open to roles across Canada and the United States. Type{" "}
+      I enjoy collaborating with others and taking ownership of projects from
+      concept to completion. I'm always looking for opportunities to challenge
+      myself, explore new technologies, and grow as an engineer.
+    </p>
+    <p>
+      Outside of technology, you'll usually find me playing basketball,
+      volleyball, or chess, listening to music, or practicing Bhangra. I enjoy
+      activities that combine creativity, strategy, and teamwork.
+    </p>
+    <p>
+      I'm a <HighlightAlt>Canadian citizen</HighlightAlt> open to opportunities
+      across <HighlightAlt>Canada and the United States</HighlightAlt>.
+    </p>
+    <p>
+      Thanks for stopping by! Feel free to reach out using the{" "}
       <HighlightSpan>email</HighlightSpan> or <HighlightSpan>socials</HighlightSpan>{" "}
-      to get in touch.
+      command.
     </p>
   </AboutWrapper>
 );
