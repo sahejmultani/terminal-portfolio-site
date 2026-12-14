@@ -1,14 +1,11 @@
 export const viewResume = () => {
   const fileURL =
-    "https://drive.google.com/file/d/1BGLxRGDydQkaFaLh5IwdYwijp9dYhyEP/view";
+    "https://drive.google.com/file/d/1LAbr4wKfUYn9eRcd7kL6TBOgdiM4cwUx/view?usp=sharing";
 
   return (
-    <span>
-      Here's a link to my resume!{" "}
-      <a href={fileURL} target="_blank" rel="noopener noreferrer">
-        {fileURL}
-      </a>
-    </span>
+    <a href={fileURL} target="_blank" rel="noopener noreferrer">
+      Click to view resume in browser
+    </a>
   );
 };
 
