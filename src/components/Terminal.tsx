@@ -1,3 +1,4 @@
+import Snake from "./Snake";
 import React, { createContext, useCallback, useEffect, useRef, useState } from "react";
 import _ from "lodash";
 import Output from "./Output";
@@ -24,6 +25,8 @@ type Command = {
 
 export const commands: Command = [
   { cmd: "about", desc: "about Sahej Multani", tab: 8 },
+  { cmd: "coffee", desc: "brew a little ASCII coffee", tab: 7 },
+  { cmd: "snake", desc: "play Snake", tab: 8 },
   { cmd: "clear", desc: "clear the terminal", tab: 8 },
   { cmd: "echo", desc: "print out anything (e.g. echo you got the job!)", tab: 9 },
   { cmd: "education", desc: "my education background", tab: 4 },
@@ -61,6 +64,7 @@ const Terminal = ({ openGui, active = true }: { openGui?: () => void; active?: b
   const containerRef = useRef(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [playing, setPlaying] = useState(false);
   const [inputVal, setInputVal] = useState("");
   const [cmdHistory, setCmdHistory] = useState<string[]>(["welcome"]);
   const [rerender, setRerender] = useState(false);
@@ -77,7 +81,8 @@ const Terminal = ({ openGui, active = true }: { openGui?: () => void; active?: b
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (inputVal.trim() === "gui") openGui?.();
+    if (inputVal.trim() === "snake") setPlaying(true);
+    else if (inputVal.trim() === "gui") openGui?.();
     else setCmdHistory([inputVal, ...cmdHistory]);
     setInputVal("");
     setRerender(true);
@@ -92,7 +97,7 @@ const Terminal = ({ openGui, active = true }: { openGui?: () => void; active?: b
 
   // focus on input when terminal is clicked
   const handleDivClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("summary, a")) return;
+    if (event.target instanceof Element && event.target.closest("summary, a, dialog, button")) return;
     inputRef.current && inputRef.current.focus();
   };
   useEffect(() => {
@@ -180,15 +185,16 @@ const Terminal = ({ openGui, active = true }: { openGui?: () => void; active?: b
 
   // For caret position at the end
   useEffect(() => {
-    if (!active) return;
+    if (!active || playing) return;
     const timer = setTimeout(() => {
       inputRef?.current?.focus();
     }, 1);
     return () => clearTimeout(timer);
-  }, [active, inputVal, pointer]);
+  }, [active, playing, inputVal, pointer]);
 
   return (
     <Wrapper data-testid="terminal-wrapper" ref={containerRef}>
+      {playing && <Snake exit={() => setPlaying(false)} />}
       {hints.length > 1 && (
         <div>
           {hints.map(hCmd => (

@@ -1,5 +1,13 @@
 export const projects = [
   {
+    disciplines: ["Mobile", "Full Stack"],
+    notes: {
+      "Problem": "Members want to find local offers and keep their saved list across devices.",
+      "Architecture": "The SwiftUI client signs in with Supabase Auth and calls a Fastify API backed by PostgreSQL.",
+      "Engineering decision": "Account switches can expose stale favorites. Row-level policies restrict reads to the signed-in member, and tests check account isolation.",
+      "Result": "Members can return to their saved offers after signing in on another device.",
+      "Next step": "Test synchronization on unreliable connections."
+    },
     category: "iOS / Backend",
     featuredOrder: 1,
     title: "Anthara Rewards – iOS App & Backend",
@@ -12,6 +20,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Embedded"],
+    notes: {
+      "Problem": "Inspect vehicle messages without a physical test bench.",
+      "Architecture": "A simulated CAN bus distributes frames to independent engine, brake, and diagnostic subscribers.",
+      "Engineering decision": "A passive diagnostic subscriber keeps logging separate from controller logic. Synchronous callbacks can loop if a controller responds to its own frames.",
+      "Result": "The prototype exposes identifiers and payload bytes in a hexadecimal trace.",
+      "Next step": "Queue frame delivery and test that controllers ignore their own responses."
+    },
     category: "Embedded Systems",
     featuredOrder: 2,
     title: "Vehicle ECU Diagnostics – CAN Bus Simulator",
@@ -24,6 +40,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Full Stack", "Web"],
+    notes: {
+      "Problem": "The artist needs to update listings while shoppers may still have older items in their carts.",
+      "Architecture": "Next.js serves the gallery and private editor. Supabase stores product variants, prices, and stock.",
+      "Engineering decision": "Saved carts can go stale. The server checks variant IDs against the current catalog and calculates prices from stored records.",
+      "Result": "Visitors can reopen a cart and see which selections are unavailable.",
+      "Next step": "Add checkout with stock reservations that expire if payment is abandoned."
+    },
     category: "E-Commerce",
     featuredOrder: 5,
     title: "Freelance Art Storefront",
@@ -36,6 +60,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Data & AI", "Full Stack"],
+    notes: {
+      "Problem": "Fleet managers need to understand where risky driving events recur along a route.",
+      "Architecture": "FastAPI combines Geotab locations and incident data. A Next.js dashboard displays route scores and a heatmap.",
+      "Engineering decision": "Waiting for one vehicle at a time would delay the map. Concurrent location requests let the service fetch positions together.",
+      "Result": "Managers can inspect the hotspots behind a route score.",
+      "Next step": "Compare route scores with incidents from a later time period."
+    },
     category: "Fleet Analytics",
     featuredOrder: 4,
     title: "RouteIQ – Geotab Hackathon",
@@ -49,6 +81,14 @@ export const projects = [
     demo: "https://www.youtube.com/watch?v=dE6vCrii8gE&feature=youtu.be",
   },
   {
+    disciplines: ["Embedded", "Data & AI"],
+    notes: {
+      "Problem": "Survey soybean fields and identify plants worth inspecting more closely.",
+      "Architecture": "INAV follows GPS waypoints while an onboard camera captures images for a Python and OpenCV pipeline.",
+      "Engineering decision": "Small image artifacts interfere with plant detection. Morphological filtering cleans the thresholded image before assessment.",
+      "Result": "The capstone connected autonomous field surveys with image-based crop screening.",
+      "Next step": "Evaluate detection under different lighting and growth conditions."
+    },
     category: "Robotics / Vision",
     featuredOrder: 3,
     title: "AeroGrow – Autonomous Agricultural Drone",
@@ -61,6 +101,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Full Stack", "Web"],
+    notes: {
+      "Problem": "Player and team records need to stay consistent as game results change.",
+      "Architecture": "React forms send updates to Express endpoints backed by MySQL.",
+      "Engineering decision": "Normalized tables reference players and teams by ID so corrections do not require rewriting every game record.",
+      "Result": "Users can search for a record and edit it in the same interface.",
+      "Next step": "Benchmark common searches against a larger season archive."
+    },
     category: "Full Stack",
     title: "NBA Stat Tracker",
     desc: "A web app for searching player statistics, comparing team records, and maintaining historical game results.",
@@ -72,6 +120,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Systems"],
+    notes: {
+      "Problem": "Several terminal clients need to exchange messages simultaneously.",
+      "Architecture": "A Linux server accepts TCP connections and routes messages between clients.",
+      "Engineering decision": "Threads handle concurrent clients so one blocking read does not stall the entire chat.",
+      "Result": "Each client needs only one connection to participate.",
+      "Next step": "Stress-test disconnects and message delivery under load."
+    },
     category: "Networking",
     title: "Katch-Up – Multi-User Terminal Chat",
     desc: "A Linux command-line chat app that lets multiple users exchange messages in real time through a shared server.",
@@ -82,6 +138,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Full Stack", "Web"],
+    notes: {
+      "Problem": "Users need to manage profiles while keeping editing tools behind sign-in.",
+      "Architecture": "React sends profile updates to an Express API backed by MongoDB.",
+      "Engineering decision": "The server checks authentication tokens on protected routes and stores bcrypt password hashes.",
+      "Result": "Signed-in users can maintain profiles through reusable forms.",
+      "Next step": "Add tests for expired tokens and unauthorized edits."
+    },
     category: "Full Stack",
     title: "Superhero Profile Manager",
     desc: "A web app where users can create, edit, and share superhero profiles.",
@@ -92,6 +156,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Web"],
+    notes: {
+      "Problem": "Look up weather without leaving the map.",
+      "Architecture": "Leaflet renders OpenStreetMap tiles. A JavaScript client requests weather by city from Flask.",
+      "Engineering decision": "The prototype asks for a city after a click, avoiding the need for a reverse geocoder.",
+      "Result": "The interface can display a lookup result or report a failed request without a page reload.",
+      "Next step": "Translate map coordinates into a city automatically."
+    },
     category: "Web Development",
     title: "Interactive Weather Map",
     desc: "A weather prototype that pairs a world map with city-based weather lookups.",
@@ -102,6 +174,14 @@ export const projects = [
     ],
   },
   {
+    disciplines: ["Web"],
+    notes: {
+      "Problem": "Visitors have different preferences for exploring technical work.",
+      "Architecture": "Two React views read shared TypeScript data, with React Context providing terminal state and themes.",
+      "Engineering decision": "Keeping the terminal mounted preserves command history during view changes.",
+      "Result": "Visitors can switch interfaces and return to their previous commands.",
+      "Next step": "Add shareable links to individual project cards."
+    },
     category: "Frontend Development",
     title: "Interactive Portfolio",
     desc: "Visitors can explore my work by typing commands in a terminal or browsing a responsive graphical interface. Both views share the same project, skills, and experience data.",

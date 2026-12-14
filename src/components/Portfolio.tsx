@@ -1,3 +1,8 @@
+import Engineering from "./Engineering";
+import { useContext } from "react";
+import { themeContext } from "../App";
+import themes from "./styles/themes";
+import { useTheme } from "styled-components";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { projects } from "../projects";
@@ -41,24 +46,72 @@ function Heading({ name }: { name: string }) {
 }
 
 const featured = projects
-  .filter(project => project.featuredOrder !== undefined)
+  .filter((project) => project.featuredOrder !== undefined)
   .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
-const allProjects = [...featured, ...projects.filter(project => !project.featuredOrder)];
+const allProjects = [
+  ...featured,
+  ...projects.filter((project) => !project.featuredOrder),
+];
 
+const filters = [
+  "Featured",
+  "All",
+  ...new Set(projects.flatMap((p) => p.disciplines)),
+];
+const icons: Record<string, string> = {
+  Mobile: "M7 2h10v20H7z M11 19h2",
+  Embedded:
+    "M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3",
+  "Full Stack": "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5",
+  Web: "M2 4h20v16H2z M2 9h20 M5 6.5h1m2 0h1",
+  Systems: "M2 3h20v18H2z M6 8l4 4-4 4m6 0h6",
+  "Data & AI": "M3 21V3 M3 21h19 M8 16v-5m5 5V5m5 11V8",
+};
 function Work() {
-  const [all, setAll] = useState(false);
+  const [filter, setFilter] = useState("Featured");
+  const visible =
+    filter === "Featured"
+      ? featured
+      : filter === "All"
+      ? allProjects
+      : allProjects.filter((p) => p.disciplines.includes(filter));
   return (
     <section id="projects">
       <div className="heading">
         <Heading name="Projects" />
-        <button aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? "Show featured ↑" : `All ${projects.length} projects ↓`}
-        </button>
+        <small aria-live="polite">
+          {visible.length} of {projects.length}
+        </small>
+      </div>
+      <div role="group" aria-label="Filter projects" className="filters">
+        {filters.map((name) => (
+          <button
+            key={name}
+            aria-pressed={filter === name}
+            onClick={() => setFilter(name)}
+          >
+            {name === "All" ? `All ${projects.length} projects` : name}
+          </button>
+        ))}
       </div>
       <div className="cards">
-        {(all ? allProjects : featured).map((project) => (
+        {visible.map((project) => (
           <article key={project.id}>
-            <small>{project.category}</small>
+            <small className="category">
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              >
+                <path d={icons[project.disciplines[0]]} />
+              </svg>
+              {project.category}
+            </small>
             <h3>{project.title.split(" – ")[0]}</h3>
             <p>{project.desc}</p>
             <div className="tags">
@@ -68,16 +121,7 @@ function Work() {
             </div>
             <details>
               <summary>Engineering details</summary>
-              <ul>
-                {project.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              {project.demo && (
-                <a href={project.demo} target="_blank" rel="noreferrer">
-                  Watch demo ↗
-                </a>
-              )}
+              <Engineering project={project} />
             </details>
           </article>
         ))}
@@ -87,6 +131,40 @@ function Work() {
 }
 
 export default function Portfolio({ onTerminal }: { onTerminal: () => void }) {
+  const switchTheme = useContext(themeContext);
+  const light = useTheme().name === "light";
+  const [copy, setCopy] = useState("Copy email");
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const update = () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const end = height > 0 && window.scrollY >= height - 2;
+      setActive(
+        end
+          ? "Contact"
+          : sections
+              .filter(
+                (name) =>
+                  (document
+                    .getElementById(name.toLowerCase())
+                    ?.getBoundingClientRect().top ?? Infinity) <= 125
+              )
+              .pop() ?? ""
+      );
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  useEffect(() => {
+    if (copy === "Copy email") return;
+    const timer = setTimeout(() => setCopy("Copy email"), 3000);
+    return () => clearTimeout(timer);
+  }, [copy]);
   const top = useRef<HTMLDivElement>(null);
   useEffect(() => {
     top.current?.focus({ preventScroll: true });
@@ -101,12 +179,24 @@ export default function Portfolio({ onTerminal }: { onTerminal: () => void }) {
           </a>
           <nav>
             {sections.map((name) => (
-              <a key={name} href={"#" + name.toLowerCase()}>
+              <a
+                key={name}
+                aria-current={active === name ? "location" : undefined}
+                href={"#" + name.toLowerCase()}
+              >
                 {name}
               </a>
             ))}
           </nav>
-          <ModeButton onClick={onTerminal}>&gt;_ Terminal</ModeButton>
+          <div className="controls">
+            <ModeButton
+              aria-label={light ? "Use dark theme" : "Use light theme"}
+              onClick={() => switchTheme?.(light ? themes.dark : themes.light)}
+            >
+              {light ? "☾" : "☀"}
+            </ModeButton>
+            <ModeButton onClick={onTerminal}>&gt;_ Terminal</ModeButton>
+          </div>
         </div>
       </header>
       <main>
@@ -179,6 +269,19 @@ export default function Portfolio({ onTerminal }: { onTerminal: () => void }) {
             {email} ↗
           </a>
           <div className="actions">
+            <ModeButton
+              aria-live="polite"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(email);
+                  setCopy("Copied ✓");
+                } catch {
+                  setCopy("Select the address to copy");
+                }
+              }}
+            >
+              {copy}
+            </ModeButton>
             {socials.map((s) => (
               <a key={s.id} href={s.url} target="_blank" rel="noreferrer">
                 {s.title} ↗

@@ -38,6 +38,13 @@ const Output: React.FC<Props> = ({ index, cmd }) => {
         {
           about: <About />,
           clear: <Clear />,
+          coffee: <pre aria-label="A fresh cup of coffee">{`    ( (  )
+     ) )(
+   .------.
+   |      |]
+   |______|
+  '--------'
+  Brew complete. Happy coding!`}</pre>,
           echo: <Echo />,
           education: <Education />,
           email: <Email />,
