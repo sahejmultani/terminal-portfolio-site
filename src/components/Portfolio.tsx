@@ -210,8 +210,9 @@ export default function Portfolio({ onTerminal }: { onTerminal: () => void }) {
             </h1>
             <h3>Software Engineer</h3>
             <p>
-              I build full-stack web apps, native iOS experiences, and embedded
-              systems that connect software to hardware.
+              I build full-stack web apps, native iOS apps, and embedded systems.
+              I also provide data analysis and engineering solutions that help
+              teams turn raw data into reliable reports and make informed decisions.
             </p>
             <div className="actions">
               <a className="primary" href="#projects">
