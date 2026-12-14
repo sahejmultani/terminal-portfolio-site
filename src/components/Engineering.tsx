@@ -17,6 +17,7 @@ export default function Engineering({
           ))}
         </div>
       )}
+      <h4 style={{ marginTop: "1rem" }}>Key Features</h4>
       <ul>
         {project.features.map((feature) => (
           <li key={feature}>{feature}</li>
