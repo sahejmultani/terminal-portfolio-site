@@ -1,3 +1,4 @@
+import { projects } from "../projects";
 import { describe, it, expect, vi } from "vitest";
 import { UserEvent } from "@testing-library/user-event/dist/types/setup/setup";
 import { render, screen, userEvent } from "../utils/test-utils";
@@ -155,10 +156,10 @@ describe("Terminal Component", () => {
     });
 
     const nums = [1, 2, 3, 4];
-    nums.forEach(num => {
-      it(`should redirect to project URL when user type 'projects go ${num}' cmd`, async () => {
-        await user.type(terminalInput, `projects go ${num}{enter}`);
-        expect(window.open).toHaveBeenCalled();
+    projects.forEach(({ id, title }) => {
+      it(`shows the selected project for projects go ${id}`, async () => {
+        await user.type(terminalInput, `projects go ${id}{enter}`);
+        expect(screen.getByTestId("projects")).toHaveTextContent(title);
       });
     });
 
@@ -203,12 +204,12 @@ describe("Terminal Component", () => {
 
         // firstly run commands correct options
         await user.type(terminalInput, `projects go 4{enter}`);
-        await user.type(terminalInput, `socials go 4{enter}`);
+        await user.type(terminalInput, `socials go 1{enter}`);
         await user.type(terminalInput, `themes set espresso{enter}`);
 
         // then run cmd with incorrect options
         await user.type(terminalInput, `${cmd} ${arg}{enter}`);
-        expect(window.open).toBeCalledTimes(2);
+        expect(window.open).toBeCalledTimes(1);
 
         // TODO: Test theme change
       });

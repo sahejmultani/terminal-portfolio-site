@@ -1,3 +1,4 @@
+import { projects } from "../projects";
 import _ from "lodash";
 import theme from "../components/styles/themes";
 
@@ -142,14 +143,6 @@ export const argTab = (
 
   // 8) if input is 'projects go '
   else if (_.startsWith(inputVal, "projects go ")) {
-    [
-      "1.Sahej Multani's Blog",
-      "2.Haru Fashion",
-      "3.Haru API",
-      "4.AstroPaper Blog Theme",
-    ].forEach(t => {
-      hintsCmds = [...hintsCmds, t];
-    });
-    return hintsCmds;
+    return projects.map(({ id, title }) => `${id}.${title}`);
   }
 };
