@@ -34,7 +34,7 @@ const Experience: React.FC = () => {
   );
 };
 
-const eduBg = [
+export const eduBg = [
   {
 title: "Cogeco Connexion: Burlington, ON",
 position: "Operations Coordinator | Jan 2025 ~ Present",

@@ -29,6 +29,7 @@ export const commands: Command = [
   { cmd: "education", desc: "my education background", tab: 4 },
   { cmd: "email", desc: "reach out to me via email", tab: 8 },
   { cmd: "experience", desc: "my academic/professional experiences", tab: 3 },
+  { cmd: "gui", desc: "open graphical portfolio", tab: 10 },
   { cmd: "help", desc: "check available commands", tab: 9 },
   { cmd: "history", desc: "view command history", tab: 6 },
   { cmd: "projects", desc: "view projects that I've coded", tab: 5 },
@@ -56,7 +57,7 @@ export const termContext = createContext<Term>({
   index: 0,
 });
 
-const Terminal = () => {
+const Terminal = ({ openGui, active = true }: { openGui?: () => void; active?: boolean }) => {
   const containerRef = useRef(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -76,7 +77,8 @@ const Terminal = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setCmdHistory([inputVal, ...cmdHistory]);
+    if (inputVal.trim() === "gui") openGui?.();
+    else setCmdHistory([inputVal, ...cmdHistory]);
     setInputVal("");
     setRerender(true);
     setHints([]);
@@ -94,11 +96,15 @@ const Terminal = () => {
     inputRef.current && inputRef.current.focus();
   };
   useEffect(() => {
+    if (!active) {
+      setRerender(false);
+      return;
+    }
     document.addEventListener("click", handleDivClick);
     return () => {
       document.removeEventListener("click", handleDivClick);
     };
-  }, [containerRef]);
+  }, [active]);
 
   // Keyboard Press
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -144,6 +150,7 @@ const Terminal = () => {
     }
     
 
+    if (["ArrowUp", "ArrowDown"].includes(e.key)) e.preventDefault();
     // Go previous cmd
     if (e.key === "ArrowUp") {
       if (pointer >= cmdHistory.length) return;
@@ -173,11 +180,12 @@ const Terminal = () => {
 
   // For caret position at the end
   useEffect(() => {
+    if (!active) return;
     const timer = setTimeout(() => {
       inputRef?.current?.focus();
     }, 1);
     return () => clearTimeout(timer);
-  }, [inputRef, inputVal, pointer]);
+  }, [active, inputVal, pointer]);
 
   return (
     <Wrapper data-testid="terminal-wrapper" ref={containerRef}>
@@ -214,7 +222,7 @@ const Terminal = () => {
         const contextValue = {
           arg: _.drop(commandArray),
           history: cmdHistory,
-          rerender,
+          rerender: active && rerender,
           index,
           clearHistory,
         };

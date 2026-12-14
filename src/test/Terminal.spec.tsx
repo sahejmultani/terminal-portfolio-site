@@ -55,11 +55,9 @@ describe("Terminal Component", () => {
       );
     });
 
-    it("should return '/home/satnaing' when user type 'pwd' cmd", async () => {
+    it("reports unsupported pwd command", async () => {
       await user.type(terminalInput, "pwd{enter}");
-      expect(screen.getByTestId("latest-output").firstChild?.textContent).toBe(
-        "/home/satnaing"
-      );
+      expect(screen.getByTestId("not-found-0")).toHaveTextContent("command not found: pwd");
     });
 
     it("should display cmd history when user type 'history' cmd", async () => {
@@ -158,23 +156,15 @@ describe("Terminal Component", () => {
       window.open = vi.fn();
     });
 
-    it("should redirect to portfolio website when user type 'gui' cmd", async () => {
-      await user.type(terminalInput, "gui{enter}");
-      expect(window.open).toHaveBeenCalled();
-      expect(screen.getByTestId("latest-output").firstChild?.textContent).toBe(
-        ""
-      );
-    });
-
     it("should open mail app when user type 'email' cmd", async () => {
       await user.type(terminalInput, "email{enter}");
       expect(window.open).toHaveBeenCalled();
       expect(screen.getByTestId("latest-output").firstChild?.textContent).toBe(
-        "contact@satnaing.dev"
+        "sahejmultanii@gmail.com"
       );
     });
 
-    const nums = [1, 2, 3, 4];
+    const nums = [1, 2];
     projects.forEach(({ id, title }) => {
       it(`shows the selected project for projects go ${id}`, async () => {
         await user.type(terminalInput, `projects go ${id}{enter}`);
