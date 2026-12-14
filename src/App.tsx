@@ -15,7 +15,7 @@ function App() {
   const [selectedTheme, setSelectedTheme] = useState(theme);
 
   const [gui, setGui] = useState(
-    () => localStorage.getItem("portfolio-mode") === "gui"
+    () => localStorage.getItem("portfolio-mode") !== "terminal"
   );
   const switchView = (next: boolean) => {
     setGui(next);

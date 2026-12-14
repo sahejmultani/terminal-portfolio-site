@@ -5,8 +5,14 @@ import { projects } from "../projects";
 
 it("switches views, remembers the preference and preserves terminal history", async () => {
   const user = userEvent.setup();
+  localStorage.removeItem("portfolio-mode");
+  const firstVisit = render(<App />);
+  expect(await screen.findByRole("main")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /Terminal/ }));
+  firstVisit.unmount();
   const app = render(<App />);
   const input = await screen.findByTitle("terminal-input");
+  expect(input).toBeVisible();
   await user.type(input, "whoami{enter}gui{enter}");
   expect(
     screen
