@@ -3,6 +3,8 @@ import _ from "lodash";
 import { Wrapper } from "../styles/Output.styled";
 import { termContext } from "../Terminal";
 
+export const email = "sahejmultanii@gmail.com";
+
 const Email: React.FC = () => {
   const { history, rerender } = useContext(termContext);
 
@@ -10,12 +12,12 @@ const Email: React.FC = () => {
   const currentCommand = _.split(history[0], " ");
 
   if (rerender && currentCommand[0] === "email" && currentCommand.length <= 1) {
-    window.open("mailto:" + "sahejmultanii@gmail.com", "_self");
+    window.open("mailto:" + email, "_self");
   }
 
   return (
     <Wrapper>
-      <span>sahejmultanii@gmail.com</span>
+      <span>{email}</span>
     </Wrapper>
   );
 };

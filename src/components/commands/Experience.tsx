@@ -34,14 +34,14 @@ const Experience: React.FC = () => {
   );
 };
 
-const eduBg = [
+export const eduBg = [
   {
 title: "Cogeco Connexion: Burlington, ON",
-position: "Operations Coordinator | Jan 2025 ~ Present",
+position: "Coordinator, Residential Bulk Clients (Data & Analytics) | Jan 2026 ~ Present",
 info: [
-"Managed operational workflows using Salesforce and Excel while collaborating with cross-functional teams to support billing accuracy, inventory management, vendor coordination, and process improvement.",
-"Analyzed operational and service data to identify inefficiencies, improve business processes, maintain data integrity, and support data-driven decision making.",
-"Consistently exceeding sales quota by over 50% through strategic prospecting, building strong client relationships and identified customer need to provide tailored solutions leading to revenue growth."
+"Built SQL workflows in Google BigQuery to join and transform millions of customer, billing, and operational records across more than 100 residential properties.",
+"Reconciled customer and contract records across BigQuery, Salesforce CRM, and Excel to identify and investigate mismatches.",
+"Compared billing and service data with contract terms to flag billing discrepancies, contract exceptions, and gaps in operational processes."
 ],
 },
 {
@@ -57,21 +57,13 @@ info: [
 ],
 },
 {
-title: "Western Engineering Trillium Hyperloop: University of Western Ontario",
+title: "Western Engineering Trillium Hyperloop (Student Club): Western University",
 position: "Software Developer - Software Systems | Sept 2021 ~ Oct 2024",
 info: [
 "Aiding in the development and firmware on processor boards that control pressure flow and gathered data using IAR embedded workbench in C, and developed software that integrates with testing machines on Arduino Uno on order to generate PWM modulations",
 "Engineered embedded C firmware and Arduino-based testing integrations to improve pressure control accuracy, achieving PWM modulation with less than 2% error.",
 "Collaborated with multidisciplinary engineering teams to troubleshoot hardware and software integration challenges using serial debugging and oscilloscope measurements.",
 "Supported testing, validation, and data collection processes for subsystem performance and reliability improvements."
-],
-},
-{
-title: "Western Cultural Dance Company: University of Western Ontario",
-position: "Director of Logistics | Sept 2022 ~ April 2024",
-info: [
-"Developing strategies to improve member engagement, managing external and internal affairs, overseeing team merchandise budgets, and planning and executing large-scale events.",
-"Coordinated logistics across multiple stakeholders to ensure successful execution of cultural performances, competitions, and community events."
 ],
 },
 ];

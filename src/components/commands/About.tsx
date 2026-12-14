@@ -1,6 +1,6 @@
 import { AboutWrapper, HighlightAlt, HighlightSpan } from "../styles/About.styled";
 
-const About = () => (
+const About = ({ gui = false }) => (
   <AboutWrapper data-testid="about">
     <p>
       Hi, my name is <HighlightSpan>Sahej Multani</HighlightSpan>!
@@ -27,18 +27,19 @@ const About = () => (
     </p>
     <p>
       Outside of technology, you'll usually find me playing basketball,
-      volleyball, or chess, listening to music, or practicing Bhangra. I enjoy
-      activities that combine creativity, strategy, and teamwork.
+      volleyball, or chess, listening to music, or practicing Bhangra. I also
+      love coffee enough that I gave it its own{" "}
+      <HighlightSpan>coffee</HighlightSpan> command in the terminal.
     </p>
     <p>
       I'm a <HighlightAlt>Canadian citizen</HighlightAlt> open to opportunities
       across <HighlightAlt>Canada and the United States</HighlightAlt>.
     </p>
-    <p>
+    {!gui && <p>
       Thanks for stopping by! Feel free to reach out using the{" "}
       <HighlightSpan>email</HighlightSpan> or <HighlightSpan>socials</HighlightSpan>{" "}
       command.
-    </p>
+    </p>}
   </AboutWrapper>
 );
 

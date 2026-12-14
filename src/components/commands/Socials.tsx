@@ -48,7 +48,7 @@ const Socials: React.FC = () => {
   );
 };
 
-const socials = [
+export const socials = [
   {
     id: 1,
     title: "GitHub",

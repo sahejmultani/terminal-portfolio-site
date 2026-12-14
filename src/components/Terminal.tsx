@@ -1,3 +1,4 @@
+import Snake from "./Snake";
 import React, { createContext, useCallback, useEffect, useRef, useState } from "react";
 import _ from "lodash";
 import Output from "./Output";
@@ -24,11 +25,14 @@ type Command = {
 
 export const commands: Command = [
   { cmd: "about", desc: "about Sahej Multani", tab: 8 },
+  { cmd: "coffee", desc: "brew a little ASCII coffee", tab: 7 },
+  { cmd: "snake", desc: "play Snake", tab: 8 },
   { cmd: "clear", desc: "clear the terminal", tab: 8 },
   { cmd: "echo", desc: "print out anything (e.g. echo you got the job!)", tab: 9 },
   { cmd: "education", desc: "my education background", tab: 4 },
   { cmd: "email", desc: "reach out to me via email", tab: 8 },
   { cmd: "experience", desc: "my academic/professional experiences", tab: 3 },
+  { cmd: "gui", desc: "open graphical portfolio", tab: 10 },
   { cmd: "help", desc: "check available commands", tab: 9 },
   { cmd: "history", desc: "view command history", tab: 6 },
   { cmd: "projects", desc: "view projects that I've coded", tab: 5 },
@@ -56,10 +60,11 @@ export const termContext = createContext<Term>({
   index: 0,
 });
 
-const Terminal = () => {
+const Terminal = ({ openGui, active = true }: { openGui?: () => void; active?: boolean }) => {
   const containerRef = useRef(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [playing, setPlaying] = useState(false);
   const [inputVal, setInputVal] = useState("");
   const [cmdHistory, setCmdHistory] = useState<string[]>(["welcome"]);
   const [rerender, setRerender] = useState(false);
@@ -76,7 +81,9 @@ const Terminal = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setCmdHistory([inputVal, ...cmdHistory]);
+    if (inputVal.trim() === "snake") setPlaying(true);
+    else if (inputVal.trim() === "gui") openGui?.();
+    else setCmdHistory([inputVal, ...cmdHistory]);
     setInputVal("");
     setRerender(true);
     setHints([]);
@@ -90,15 +97,19 @@ const Terminal = () => {
 
   // focus on input when terminal is clicked
   const handleDivClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("summary, a")) return;
+    if (event.target instanceof Element && event.target.closest("summary, a, dialog, button")) return;
     inputRef.current && inputRef.current.focus();
   };
   useEffect(() => {
+    if (!active) {
+      setRerender(false);
+      return;
+    }
     document.addEventListener("click", handleDivClick);
     return () => {
       document.removeEventListener("click", handleDivClick);
     };
-  }, [containerRef]);
+  }, [active]);
 
   // Keyboard Press
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -144,6 +155,7 @@ const Terminal = () => {
     }
     
 
+    if (["ArrowUp", "ArrowDown"].includes(e.key)) e.preventDefault();
     // Go previous cmd
     if (e.key === "ArrowUp") {
       if (pointer >= cmdHistory.length) return;
@@ -173,14 +185,16 @@ const Terminal = () => {
 
   // For caret position at the end
   useEffect(() => {
+    if (!active || playing) return;
     const timer = setTimeout(() => {
       inputRef?.current?.focus();
     }, 1);
     return () => clearTimeout(timer);
-  }, [inputRef, inputVal, pointer]);
+  }, [active, playing, inputVal, pointer]);
 
   return (
     <Wrapper data-testid="terminal-wrapper" ref={containerRef}>
+      {playing && <Snake exit={() => setPlaying(false)} />}
       {hints.length > 1 && (
         <div>
           {hints.map(hCmd => (
@@ -214,7 +228,7 @@ const Terminal = () => {
         const contextValue = {
           arg: _.drop(commandArray),
           history: cmdHistory,
-          rerender,
+          rerender: active && rerender,
           index,
           clearHistory,
         };

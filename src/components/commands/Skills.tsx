@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-const groups = {
+export const groups = {
   "Core Skills":
     "Backend Development, Full-Stack Web Development, Native iOS Development, Embedded Systems, API Design, Database Design, Data Analysis",
   Languages: "C, C++, Python, Java, Ruby, Swift, TypeScript, JavaScript, SQL, Bash",

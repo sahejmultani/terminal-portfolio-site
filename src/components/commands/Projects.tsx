@@ -1,3 +1,4 @@
+import Engineering from "../Engineering";
 import { useContext } from "react";
 import { projects } from "../../projects";
 import {
@@ -18,14 +19,7 @@ const ProjectDetails = ({ project }: { project: Project }) => (
     <ProjectDesc>
       <strong>Tech stack</strong> · {project.stack}
     </ProjectDesc>
-    <ul>
-      {project.features.map(feature => <li key={feature}>{feature}</li>)}
-    </ul>
-    {project.demo && (
-      <a href={project.demo} target="_blank" rel="noopener noreferrer">
-        Watch demo
-      </a>
-    )}
+    <Engineering project={project} />
   </ProjectContainer>
 );
 

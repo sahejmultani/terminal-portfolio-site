@@ -6,6 +6,9 @@ export const ProjectContainer = styled.div`
   margin-bottom: 1.75rem;
   line-height: 1.5;
 
+  .notes p { margin-top: 0.75rem; }
+  .notes strong { display: block; }
+
   ul {
     margin: 0.5rem 0 0;
     padding-left: 1.5rem;
